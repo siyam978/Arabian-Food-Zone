@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARABIAN CAFFE</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #121212;
+      color: #fff;
+    }
+
+    header {
+      background-color: #1f1f1f;
+      padding: 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      color: #ff9800;
+    }
+
+    #search {
+      margin-top: 10px;
+      padding: 10px;
+      width: 80%;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .banner {
+      background-color: #222;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 2px solid #ff9800;
+    }
+
+    .banner-content h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #ff9800;
+    }
+
+    .banner-content p {
+      margin: 5px 0 0;
+      color: #fff;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .menu-item {
+      background-color: #1e1e1e;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .menu-item img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .menu-item h3 {
+      margin: 10px 0 5px;
+      color: #ff9800;
+    }
+
+    .menu-item p {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    /* Order Now Button Style */
+    .order-now-btn {
+      background-color: #25D366;
+      color: #fff;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .order-now-btn:hover {
+      background-color: #20b858;
+    }
+
+    footer {
+      background-color: #1f1f1f;
+      padding: 10px 0;
+      position: sticky;
+      bottom: 0;
+      text-align: center;
+    }
+
+    footer button {
+      background: none;
+      border: none;
+      color: #ff9800;
+      font-size: 1rem;
+      margin: 0 10px;
+      cursor: pointer;
+    }
+
+    footer button:hover {
+      text-decoration: underline;
+    }
+
+    /* Chatbot Styles */
+    .chatbot-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #ff9800;
+      color: #fff;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+    }
+
+    .chatbot-container {
+      display: none;
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 300px;
+      height: 400px;
+      background-color: #1e1e1e;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      overflow: hidden;
+    }
+
+    .chatbot-header {
+      background-color: #ff9800;
+      padding: 10px;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .chatbot-body {
+      height: calc(100% - 100px);
+      padding: 10px;
+      overflow-y: auto;
+      background-color: #222;
+    }
+
+    .chatbot-message {
+      margin: 5px 0;
+      padding: 8px;
+      border-radius: 5px;
+    }
+
+    .chatbot-message.bot {
+      background-color: #333;
+      margin-right: 10px;
+    }
+
+    .chatbot-message.user {
+      background-color: #ff9800;
+      margin-left: 10px;
+      text-align: right;
+    }
+
+    .chatbot-footer {
+      padding: 10px;
+      background-color: #1e1e1e;
+      display: flex;
+      gap: 5px;
+    }
+
+    .chatbot-footer input {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      border-radius: 5px;
+      background-color: #333;
+      color: #fff;
+    }
+
+    .chatbot-footer button {
+      background-color: #ff9800;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .whatsapp-btn {
+      background-color: #25D366;
+      color: #fff;
+      padding: 8px;
+      border-radius: 5px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ARABIAN CAFFE</h1>
+    <input type="text" id="search" placeholder="Search for food...">
+  </header>
+
+  <section class="banner">
+    <div class="banner-content">
+      <h2>Try our new Chicken Burger Large</h2>
+      <p>Only at ৳80!</p>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Chicken Burger Large">
+      <h3>Chicken Burger Large</h3>
+      <p>৳80</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Chicken%20Burger%20Large" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Chicken Burger Small">
+      <h3>Chicken Burger Small</h3>
+      <p>৳50</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Chicken%20Burger%20Small" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Regular Naan">
+      <h3>Regular Naan</h3>
+      <p>৳25</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Regular%20Naan" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Butter Naan">
+      <h3>Butter Naan</h3>
+      <p>৳30</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Butter%20Naan" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Arabian Khepsa + Chicken BBQ">
+      <h3>Arabian Khepsa + Chicken BBQ</h3>
+      <p>৳180</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Arabian%20Khepsa%20+%20Chicken%20BBQ" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Chicken Biriyani">
+      <h3>Chicken Biriyani</h3>
+      <p>৳120</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Chicken%20Biriyani" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Chicken Tandoori Boti Kebab">
+      <h3>Chicken Tandoori Boti Kebab</h3>
+      <p>৳150</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Chicken%20Tandoori%20Boti%20Kebab" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Chicken Steak Kebab">
+      <h3>Chicken Steak Kebab</h3>
+      <p>৳150</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Chicken%20Steak%20Kebab" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Chicken BBQ">
+      <h3>Chicken BBQ</h3>
+      <p>৳150</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Chicken%20BBQ" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Chicken Wing BBQ">
+      <h3>Chicken Wing BBQ</h3>
+      <p>৳150</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Chicken%20Wing%20BBQ" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Fish BBQ">
+      <h3>Fish BBQ</h3>
+      <p>৳100</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Fish%20BBQ" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Chicken Steak Roll">
+      <h3>Chicken Steak Roll</h3>
+      <p>৳100</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Chicken%20Steak%20Roll" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Chicken Fry">
+      <h3>Chicken Fry</h3>
+      <p>৳100</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Chicken%20Fry" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Chicken Fry Leg Piece">
+      <h3>Chicken Fry Leg Piece</h3>
+      <p>৳60</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Chicken%20Fry%20Leg%20Piece" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Chicken Wings Fry">
+      <h3>Chicken Wings Fry</h3>
+      <p>৳100</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Chicken%20Wings%20Fry" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Naga Chicken Fry">
+      <h3>Naga Chicken Fry</h3>
+      <p>৳100</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Naga%20Chicken%20Fry" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Vegetable Shawarma">
+      <h3>Vegetable Shawarma</h3>
+      <p>৳70</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Vegetable%20Shawarma" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Chicken Shawarma">
+      <h3>Chicken Shawarma</h3>
+      <p>৳70</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Chicken%20Shawarma" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Chicken Steak Shawarma">
+      <h3>Chicken Steak Shawarma</h3>
+      <p>৳120</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Chicken%20Steak%20Shawarma" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Vegetable Pasta">
+      <h3>Vegetable Pasta</h3>
+      <p>৳80</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Vegetable%20Pasta" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Chicken Pasta">
+      <h3>Chicken Pasta</h3>
+      <p>৳80</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Chicken%20Pasta" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Egg Pasta">
+      <h3>Egg Pasta</h3>
+      <p>৳80</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Egg%20Pasta" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Chicken Chow Mein">
+      <h3>Chicken Chow Mein</h3>
+      <p>৳80</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Chicken%20Chow%20Mein" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Egg Chow Mein">
+      <h3>Egg Chow Mein</h3>
+      <p>৳80</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Egg%20Chow%20Mein" class="order-now-btn">Order Now</a>
+    </div>
+    <div class="menu-item">
+      <img src="https://via.placeholder.com/150" alt="Vegetable Chow Mein">
+      <h3>Vegetable Chow Mein</h3>
+      <p>৳80</p>
+      <a href="https://wa.me/8801781448023?text=I%20want%20to%20order%20Vegetable%20Chow%20Mein" class="order-now-btn">Order Now</a>
+    </div>
+  </section>
+
+  <footer>
+    <nav>
+      <button>Home</button>
+      <button>Cart</button>
+      <button>Orders</button>
+      <button>Profile</button>
+    </nav>
+  </footer>
+
+  <!-- Chatbot Button -->
+  <button class="chatbot-btn" id="chatbotToggle">💬</button>
+
+  <!-- Chatbot Container -->
+  <div class="chatbot-container" id="chatbotContainer">
+    <div class="chatbot-header">Arabian Caffe Bot</div>
+    <div class="chatbot-body" id="chatbotBody">
+      <div class="chatbot-message bot">Welcome to Arabian Caffe! How can I assist you today?</div>
+      <div class="chatbot-message bot">
+        For direct assistance, contact us on WhatsApp:
+        <a href="https://wa.me/8801781448023" target="_blank" class="whatsapp-btn">Chat on WhatsApp</a>
+      </div>
+    </div>
+    <div class="chatbot-footer">
+      <input type="text" id="chatbotInput" placeholder="Type a message...">
+      <button id="chatbotSend">Send</button>
+    </div>
+  </div>
+
+  <script>
+    // Simple search functionality
+    document.getElementById("search").addEventListener("input", function () {
+      const query = this.value.toLowerCase();
+      const items = document.querySelectorAll(".menu-item");
+      items.forEach(item => {
+        const name = item.querySelector("h3").innerText.toLowerCase();
+        item.style.display = name.includes(query) ? "block" : "none";
+      });
+    });
+
+    // Chatbot functionality
+    const chatbotToggle = document.getElementById("chatbotToggle");
+    const chatbotContainer = document.getElementById("chatbotContainer");
+    const chatbotBody = document.getElementById("chatbotBody");
+    const chatbotInput = document.getElementById("chatbotInput");
+    const chatbotSend = document.getElementById("chatbotSend");
+
+    // Toggle chatbot visibility
+    chatbotToggle.addEventListener("click", () => {
+      chatbotContainer.style.display = chatbotContainer.style.display === "block" ? "none" : "block";
+    });
+
+    // Send message
+    function sendMessage() {
+      const message = chatbotInput.value.trim();
+      if (!message) return;
+
+      // Add user message
+      const userMessage = document.createElement("div");
+      userMessage.className = "chatbot-message user";
+      userMessage.textContent = message;
+      chatbotBody.appendChild(userMessage);
+
+      // Add bot response
+      const botMessage = document.createElement("div");
+      botMessage.className = "chatbot-message bot";
+      botMessage.textContent = getBotResponse(message.toLowerCase());
+      chatbotBody.appendChild(botMessage);
+
+      // Clear input
+      chatbotInput.value = "";
+
+      // Scroll to bottom
+      chatbotBody.scrollTop = chatbotBody.scrollHeight;
+    }
+
+    // Simple bot responses
+    function getBotResponse(message) {
+      if (message.includes("menu")) {
+        return "Check out our menu above! We have Chicken Burger Large, Chicken Shawarma, Chicken Biriyani, Chicken Tandoori Boti Kebab, Vegetable Chow Mein, and more!";
+      } else if (message.includes("order")) {
+        return "You can place an order by clicking the 'Order Now' button on any menu item or via WhatsApp. Click the WhatsApp button above to get started!";
+      } else if (message.includes("price")) {
+        return "Our prices are listed on the menu. For example, Chicken Burger Large is ৳80, Chicken Shawarma is ৳70, and Regular Naan is ৳25!";
+      } else {
+        return "I'm here to help! Ask about our menu, place an order, or contact us on WhatsApp.";
+      }
+    }
+
+    // Send message on button click
+    chatbotSend.addEventListener("click", sendMessage);
+
+    // Send message on Enter key
+    chatbotInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+  </script>
+</body>
+</html>
